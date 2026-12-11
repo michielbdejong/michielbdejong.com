@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <link rel="author" href="https://michielbdejong.com/" />
+  <title>Let your AI agent be the software</title>
+  <meta charset="utf-8" />
+  <link rel="shortcut icon" href="https://michielbdejong.com/favicon.ico" type="image/x-icon">
+  <link rel="icon" href="https://michielbdejong.com/favicon.ico" type="image/x-icon">
+  <style>
+    body {
+      background-color: #A3DDDF
+    }
+
+    header {
+      width: 43em;
+      margin: 5em auto;
+      color: white
+    }
+
+    article {
+      width: 40em;
+      margin: 5em auto;
+      padding: 3em;
+      border-radius: 1em;
+      background-color: white
+    }
+
+    article p img {
+      width: 100%
+    }
+
+    footer {
+      width: 40em;
+      margin: 5em auto;
+      color: white
+    }
+
+    .center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+      width: 90%;
+    }
+
+    pre {
+      background-color: lightpink
+    }
+  </style>
+</head>
+
+<body>
+<header>
+  <h1>Let your AI agent be the software</h1>
+  <span>December 2026</span>
+</header>
+<article>
+  <em>Written in conversation with Codex.</em>
+
+  <p>I was looking at <a href="https://perkeep.org/">Perkeep</a> the other day, wondering whether I wanted to use it for my personal system of record. Then I thought about how I actually work these days. I point ChatGPT or Claude at the raw data store and ask it a question. It writes a script on the fly, runs it, and renders a one-off HTML view so I can see the result. Sometimes I only need to see that view once.</p>
+
+  <p>This is a new level of shock for me. I’d already got used to the idea that AI writes pre-packaged software. I haven’t written a single line of code since <a href="36.html">April</a>. I’m three months into a job as a Rust and TypeScript full-stack engineer, and I haven’t even <em>looked</em> at a single line of Rust or TypeScript in that job. Somehow it still caught me by surprise when I realised how often I’d stopped opening the applications themselves.</p>
+
+  <p>I used to open Keynote to make slides for a presentation. I used to open Chrome and search Google when I wanted to find something out. To update the books for my company, Ponder Source, I used Moneybird and a few handwritten scripts. To rebase one pull request onto another, I’d turn to GitHub. In recent months I’ve been doing all four by asking ChatGPT or Claude directly.</p>
+
+  <p>I think most software helps people view and edit the contents of a database, a document store or some other system of record. Keynote and PowerPoint do this for slide decks. A spreadsheet application does it for cells and formulas. A word processor does it for text. Even a digital audio workstation fits this description. Its timeline lets you see where a clip starts, move it two beats to the left, and hear what you changed. A lot of backend software does a related job. It keeps two systems of record up to date with each other.</p>
+
+  <p>We were already thinking about developer experience for agents. How easily can an agent discover what’s in a store, work out what a field means and make an edit? I thought the harness looked like an interesting piece of software to compete on. That’s the bit that gives the model access to tools, runs the tools it calls and hands back the results.</p>
+
+  <p>But say I write my own harness and want to run the same model in it. Can I bring my subscription? That’s up to the model provider. <a href="https://opencode.ai/docs/providers#chatgpt">OpenCode can use my ChatGPT allowance</a>. Anthropic lets me use my Claude allowance through <a href="https://support.claude.com/en/articles/15036540-use-the-claude-agent-sdk-with-your-claude-plan">its Agent SDK</a>. If I write my own agent loop around the Claude API, I’m on API pricing. That difference can dwarf anything I might charge for the harness itself. In an <a href="https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x">October 2026 estimate</a>, using the full allowance of a $200 Claude subscription for an Opus 5.5 coding workload would have cost <a href="https://limithit.com/api-value">nearly $12,000 at API list prices</a>.</p>
+
+  <p>And now I’m wondering how much harness there is to compete on in the first place. Take the Ponder Source books. Suppose I want to know why a payment and an invoice don’t match. Give the agent access to the records, a way to run a script and a way to show me the output, and it can put the relevant entries side by side. The harness doesn’t need to know what an invoice is. The code that lays out those entries can have a lifetime measured in minutes. I’ll still need the books next year.</p>
+
+  <p>Suppose it turns out I matched the payment to the wrong invoice. When I ask the agent to fix that, I want the record to say <em>why</em> the payment moved. Another system that saw the original entry needs to be able to follow the correction. And if I change how I represent payments next year, I still want to be able to read this year’s books. Those are things I’ll care about long after I’ve closed the tab, whichever agent I’m using by then.</p>
+
+  <p>So here’s the idea I’m trying on. For much of the software we build, we should stop maintaining the application and put that effort into interconnecting our systems of record. Give the next person, system or agent enough information to understand what changed, what someone intended by changing it, and how to interpret it as the schema evolves.</p>
+
+  <p>Record the data and how it changes. Let your AI agent be the software.</p>
+</article>
+</body>
+</html>
